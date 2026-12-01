@@ -1,0 +1,34 @@
+provider:
+  base_url: "https://openrouter.ai/api/v1"
+  api_key_env: "OPENROUTER_API_KEY"
+  timeout_seconds: 25
+  max_retries: 1
+
+roles:
+  triage:
+    temperature: 0.0
+    reasoning_effort: null
+    candidates:
+      - "openrouter/free"
+      - "google/gemma-4-26b-a4b-it:free"
+
+  debate:
+    temperature: 0.2
+    reasoning_effort: null
+    candidates:
+      - "nvidia/nemotron-3-ultra-550b-a55b:free"
+      - "openrouter/free"
+
+  risk:
+    temperature: 0.1
+    reasoning_effort: "low"
+    candidates:
+      - "nvidia/nemotron-3-ultra-550b-a55b:free"
+      - "openrouter/free"
+
+escalation:
+  enabled: true
+  trigger_on_high_volatility: true
+  trigger_on_breaking_catalyst: true
+  reasoning_effort: "medium"
+  prepend_models: [] # e.g. ["deepseek/deepseek-v4-flash"] when funded

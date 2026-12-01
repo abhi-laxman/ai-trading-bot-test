@@ -1,0 +1,16 @@
+langgraph>=0.2.0
+langchain-openai>=0.2.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+pandas>=2.2.0
+numpy>=1.26.0
+pandas-ta-classic>=0.9.0
+alpaca-py>=0.28.0
+
+[dev]
+pytest>=8.0.0
+ruff>=0.5.0
+mypy>=1.10.0
+types-PyYAML>=6.0.12
