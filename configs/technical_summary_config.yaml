@@ -1,0 +1,11 @@
+# Technicals
+atr_length: 14
+fast_ema_length: 9
+slow_ema_length: 21
+high_vol_atr_pct: 1.25
+high_vol_rvol: 2.5
+
+# Triggers
+min_rvol: 1.0
+require_vwap_alignment: True
+require_ema_alignment: True

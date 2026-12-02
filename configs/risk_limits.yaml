@@ -1,0 +1,11 @@
+max_daily_loss_dollars: "500.00"
+max_risk_per_trade_pct: "1.00"
+min_risk_per_trade_pct: "0.10"
+max_position_notional_pct: "25.00"
+max_open_positions: 5
+min_conviction: 0.55
+min_abs_sentiment: 0.15
+max_spread_bps: "15.0"
+allow_fractional_shares: false
+tick_size: "0.01"
+kill_switch_active: false

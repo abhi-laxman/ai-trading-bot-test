@@ -1,19 +1,18 @@
-from dataclasses import dataclass
 from pathlib import Path
 
 from quant_ai_bot.ai_models.model_router import (
-    DEFAULT_CONFIG_PATH,
     invoke_text_with_fallback,
     select_model_chain,
 )
+from quant_ai_bot.dataclasses import SentimentReport
+from quant_ai_bot.paths import DEFAULT_MODELS_CONFIG_PATH
 
-
-@dataclass(frozen=True)
-class SentimentReport:
-    ticker: str
-    summary: str
-    model_used: str
-    headline_count: int
+# @dataclass(frozen=True)
+# class SentimentReport:
+#     ticker: str
+#     summary: str
+#     model_used: str
+#     headline_count: int
 
 
 def analyze_sentiment(
@@ -23,7 +22,7 @@ def analyze_sentiment(
     high_volatility: bool = False,
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> SentimentReport:
     """Run Tier 1 headline triage and catalyst extraction for intraday trading."""
     clean_ticker = ticker.strip().upper()

@@ -1,0 +1,8 @@
+mode: dry-run
+key_env: test
+tickers:
+  - NVDA
+  - AAPL
+  - MSFT
+bar_minutes: 1
+interval_seconds: 15

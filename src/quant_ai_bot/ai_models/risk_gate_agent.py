@@ -1,21 +1,20 @@
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from quant_ai_bot.ai_models.model_router import (
-    DEFAULT_CONFIG_PATH,
     invoke_structured_with_fallback,
     select_model_chain,
 )
+from quant_ai_bot.dataclasses import RiskGateResult
+from quant_ai_bot.paths import DEFAULT_MODELS_CONFIG_PATH
 from quant_ai_bot.schemas import AIResearchDecision
 
-
-@dataclass(frozen=True)
-class RiskGateResult:
-    decision: AIResearchDecision
-    model_used: str
-    failed: bool = False
-    error: str | None = None
+# @dataclass(frozen=True)
+# class RiskGateResult:
+#     decision: AIResearchDecision
+#     model_used: str
+#     failed: bool = False
+#     error: str | None = None
 
 
 def evaluate_committee_risk(
@@ -29,7 +28,7 @@ def evaluate_committee_risk(
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,
     prior_models_used: dict[str, str] | None = None,
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
     now: datetime | None = None,
 ) -> RiskGateResult:
     """Synthesize sentiment + bull/bear debate + technicals into an AIResearchDecision."""

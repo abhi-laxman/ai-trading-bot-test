@@ -1,5 +1,7 @@
 # Environment
 .env
+.env.development
+.env.live
 .venv/
 venv/
 

@@ -1,37 +1,40 @@
 import os
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, TypeVar
 
 import yaml
-from dotenv import load_dotenv
 from langchain_core.messages import BaseMessage
 from langchain_core.runnables import Runnable
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
-load_dotenv()
+from quant_ai_bot.dataclasses import ModelSpec
+from quant_ai_bot.paths import DEFAULT_MODELS_CONFIG_PATH
+
+# from dotenv import load_dotenv
+
+# load_dotenv()
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 TaskRole = Literal["triage", "debate", "risk"]
 
-DEFAULT_CONFIG_PATH = Path("configs/models.yaml")
+# DEFAULT_MODELS_CONFIG_PATH = Path("configs/models.yaml")
 
 
-@dataclass(frozen=True)
-class ModelSpec:
-    model_id: str
-    temperature: float = 0.0
-    reasoning_effort: str | None = None
-    timeout_seconds: int = 25
-    max_retries: int = 1
+# @dataclass(frozen=True)
+# class ModelSpec:
+#     model_id: str
+#     temperature: float = 0.0
+#     reasoning_effort: str | None = None
+#     timeout_seconds: int = 25
+#     max_retries: int = 1
 
 
 _CONFIG_CACHE: tuple[float, dict] | None = None
 _MODEL_CACHE: dict[ModelSpec, ChatOpenAI] = {}
 
 
-def load_models_config(config_path: Path = DEFAULT_CONFIG_PATH) -> dict:
+def load_models_config(config_path: Path = DEFAULT_MODELS_CONFIG_PATH) -> dict:
     global _CONFIG_CACHE
     if not config_path.exists():
         raise FileNotFoundError(f"Model config not found: {config_path}")
@@ -47,13 +50,14 @@ def load_models_config(config_path: Path = DEFAULT_CONFIG_PATH) -> dict:
     return data
 
 
-def build_chat_model(spec: ModelSpec, config_path: Path = DEFAULT_CONFIG_PATH) -> ChatOpenAI:
+def build_chat_model(spec: ModelSpec, config_path: Path = DEFAULT_MODELS_CONFIG_PATH) -> ChatOpenAI:
     if spec in _MODEL_CACHE:
         return _MODEL_CACHE[spec]
 
     cfg = load_models_config(config_path)
     provider_cfg = cfg.get("provider", {})
-    base_url = provider_cfg.get("base_url", "https://openrouter.ai/api/v1")
+    base_url_env = provider_cfg.get("base_url", "MODEL_URL")
+    base_url = os.environ.get(base_url_env)
     api_key_env = provider_cfg.get("api_key_env", "OPENROUTER_API_KEY")
     api_key = os.environ.get(api_key_env)
     if not api_key:
@@ -82,7 +86,7 @@ def select_model_chain(
     high_volatility: bool = False,
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,  #
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> list[ModelSpec]:
     cfg = load_models_config(config_path)
     provider_cfg = cfg.get("provider", {})
@@ -148,7 +152,7 @@ def select_model_chain(
 def invoke_text_with_fallback(
     prompt: str,
     specs: list[ModelSpec],
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> tuple[str, str]:
     errors: list[str] = []
     for spec in specs:
@@ -169,7 +173,7 @@ def invoke_structured_with_fallback(
     prompt: str,
     schema: type[SchemaT],
     specs: list[ModelSpec],
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> tuple[SchemaT, str]:
     errors: list[str] = []
     for spec in specs:

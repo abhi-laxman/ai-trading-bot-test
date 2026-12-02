@@ -4,11 +4,9 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from quant_ai_bot.ai_models.bull_bear_agents import analyze_bear_case, analyze_bull_case
-from quant_ai_bot.ai_models.model_router import (
-    DEFAULT_CONFIG_PATH,
-)
 from quant_ai_bot.ai_models.risk_gate_agent import evaluate_committee_risk
 from quant_ai_bot.ai_models.sentiment_agent import analyze_sentiment
+from quant_ai_bot.paths import DEFAULT_MODELS_CONFIG_PATH
 from quant_ai_bot.schemas import AIResearchDecision
 
 
@@ -32,7 +30,7 @@ class CommitteeState(TypedDict):
 
 
 def _cfg_path(state: CommitteeState) -> Path:
-    return state.get("config_path") or DEFAULT_CONFIG_PATH
+    return state.get("config_path") or DEFAULT_MODELS_CONFIG_PATH
 
 
 def _record_model(state: CommitteeState, step: str, model_label: str) -> dict[str, str]:

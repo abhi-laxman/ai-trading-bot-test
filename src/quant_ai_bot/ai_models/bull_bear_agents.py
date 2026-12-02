@@ -1,23 +1,22 @@
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
 
 from quant_ai_bot.ai_models.model_router import (
-    DEFAULT_CONFIG_PATH,
     invoke_text_with_fallback,
     select_model_chain,
 )
+from quant_ai_bot.dataclasses import DebateArgument
+from quant_ai_bot.paths import DEFAULT_MODELS_CONFIG_PATH
 
-DebateStance = Literal["BULL", "BEAR"]
+# DebateStance = Literal["BULL", "BEAR"]
 
 
-@dataclass(frozen=True)
-class DebateArgument:
-    ticker: str
-    stance: DebateStance
-    argument: str
-    model_used: str
-    used_sentiment: bool
+# @dataclass(frozen=True)
+# class DebateArgument:
+#     ticker: str
+#     stance: DebateStance
+#     argument: str
+#     model_used: str
+#     used_sentiment: bool
 
 
 def analyze_bull_case(
@@ -28,7 +27,7 @@ def analyze_bull_case(
     high_volatility: bool = False,
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> DebateArgument:
     """Build the strongest intraday bullish thesis for a ticker."""
     clean_ticker = ticker.strip().upper()
@@ -73,7 +72,7 @@ def analyze_bear_case(
     high_volatility: bool = False,
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,
-    config_path: Path = DEFAULT_CONFIG_PATH,
+    config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
 ) -> DebateArgument:
     """Challenge the trade and build the strongest intraday bearish / risk thesis."""
     clean_ticker = ticker.strip().upper()

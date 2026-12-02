@@ -1,43 +1,52 @@
-from dataclasses import dataclass
-
 import pandas as pd
 import pandas_ta_classic as ta
 
+from quant_ai_bot.config import _load_yaml_cached
+from quant_ai_bot.dataclasses import TechnicalsConfig, TechnicalSummary
+from quant_ai_bot.paths import DEFAULT_TECHNICAL_SUMMARY_CONFIG_YAML
 
-@dataclass(frozen=True)
-class TechnicalSummary:
-    close: float
-    vwap: float
-    ema_9: float
-    ema_21: float
-    atr: float
-    atr_pct: float
-    rvol: float
-    above_vwap: bool
-    high_volatility: bool
-    snapshot_text: str
+
+def _compute_trigger_indicators(
+    df: pd.DataFrame,
+    cfg: TechnicalsConfig,
+) -> pd.DataFrame:
+    out = df.copy()
+    out["vwap"] = ta.vwap(out["high"], out["low"], out["close"], out["volume"])
+    out["atr"] = ta.atr(out["high"], out["low"], out["close"], length=cfg.atr_length)
+    out["ema_fast"] = ta.ema(out["close"], length=cfg.fast_ema_length)
+    out["ema_slow"] = ta.ema(out["close"], length=cfg.slow_ema_length)
+    vol_ma = out["volume"].rolling(20).mean()
+    out["rvol"] = out["volume"] / vol_ma.replace(0, pd.NA)
+    return out
 
 
 def build_technical_summary(
     df: pd.DataFrame,
-    *,
-    atr_length: int = 14,
-    high_vol_atr_pct: float = 1.25,
-    high_vol_rvol: float = 2.5,
+    technical_cfg: TechnicalsConfig,
 ) -> TechnicalSummary:
     """Expects intraday DataFrame indexed by
     UTC timestamp with ['open','high','low','close','volume']."""
-    if df.empty or len(df) < max(atr_length + 2, 22):
+
+    technical_cfg = (
+        technical_cfg
+        or TechnicalsConfig(
+            **_load_yaml_cached(DEFAULT_TECHNICAL_SUMMARY_CONFIG_YAML, TechnicalsConfig)
+        )
+        or TechnicalsConfig()
+    )
+    if df.empty or len(df) < max(technical_cfg.atr_length + 2, 22):
         raise ValueError("Insufficient intraday bars to compute technical summary")
 
-    out = df.copy()
-    out["vwap"] = ta.vwap(out["high"], out["low"], out["close"], out["volume"])
-    out["atr"] = ta.atr(out["high"], out["low"], out["close"], length=atr_length)
-    out["ema_9"] = ta.ema(out["close"], length=9)
-    out["ema_21"] = ta.ema(out["close"], length=21)
+    # out = df.copy()
+    # out["vwap"] = ta.vwap(out["high"], out["low"], out["close"], out["volume"])
+    # out["atr"] = ta.atr(out["high"], out["low"], out["close"], length=atr_length)
+    # out["ema_9"] = ta.ema(out["close"], length=9)
+    # out["ema_21"] = ta.ema(out["close"], length=21)
 
-    vol_baseline = out["volume"].rolling(20).mean()
-    out["rvol"] = out["volume"] / vol_baseline.replace(0, pd.NA)
+    # vol_baseline = out["volume"].rolling(20).mean()
+    # out["rvol"] = out["volume"] / vol_baseline.replace(0, pd.NA)
+
+    out = _compute_trigger_indicators(df, technical_cfg)
 
     last = out.iloc[-1]
     close = float(last["close"])
@@ -49,7 +58,9 @@ def build_technical_summary(
 
     atr_pct = (atr / close * 100.0) if close > 0 else 0.0
     above_vwap = close >= vwap
-    high_volatility = (atr_pct >= high_vol_atr_pct) or (rvol >= high_vol_rvol)
+    high_volatility = (atr_pct >= technical_cfg.high_vol_atr_pct) or (
+        rvol >= technical_cfg.high_vol_rvol
+    )
 
     vwap_pos = "ABOVE" if above_vwap else "BELOW"
     ema_trend = "BULLISH (9>21)" if ema_9 >= ema_21 else "BEARISH (9<21)"
@@ -58,7 +69,7 @@ def build_technical_summary(
     snapshot_text = (
         f"Last Close: ${close:.2f} | VWAP: ${vwap:.2f} ({vwap_pos}) | "
         f"9-EMA: ${ema_9:.2f}, 21-EMA: ${ema_21:.2f} ({ema_trend}) | "
-        f"ATR({atr_length}): ${atr:.2f} ({atr_pct:.2f}%) | "
+        f"ATR({technical_cfg.atr_length}): ${atr:.2f} ({atr_pct:.2f}%) | "
         f"RVOL: {rvol:.2f}x | Volatility Regime: {vol_regime}"
     )
 

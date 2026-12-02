@@ -1,5 +1,5 @@
 provider:
-  base_url: "https://openrouter.ai/api/v1"
+  base_url: "MODEL_URL"
   api_key_env: "OPENROUTER_API_KEY"
   timeout_seconds: 25
   max_retries: 1
