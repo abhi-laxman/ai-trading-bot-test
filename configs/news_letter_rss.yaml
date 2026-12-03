@@ -1,0 +1,80 @@
+CNBC:
+  - https://www.cnbc.com/id/100003114/device/rss/rss.html
+  - https://www.cnbc.com/id/15839069/device/rss/rss.html
+
+MarketWatch:
+  - https://www.marketwatch.com/rss/topstories
+  - https://www.marketwatch.com/rss/markets
+
+SeekingAlpha:
+  - https://seekingalpha.com/feed.xml
+  - https://seekingalpha.com/market-news.rss
+  - https://seekingalpha.com/stock-ideas.rss
+  - https://seekingalpha.com/earnings/earnings-call-transcripts.rss
+  - https://seekingalpha.com/earnings/earnings-news.rss
+
+Investing.com:
+  - https://www.investing.com/rss/news_25.rss
+  - https://www.investing.com/rss/news.rss
+  - https://www.investing.com/rss/stock_market_news.rss
+  - https://www.investing.com/rss/forex-news.rss
+  - https://www.investing.com/rss/commodities-news.rss
+  - https://www.investing.com/rss/economic-calendar-news.rss
+
+FinancialTimes:
+  - https://www.ft.com/?format=rss
+  - https://www.ft.com/companies?format=rss
+  - https://www.ft.com/global-economy?format=rss
+  - https://www.ft.com/markets?format=rss
+  - https://www.ft.com/world?format=rss
+  - https://www.ft.com/technology?format=rss
+
+WallStreetJournal:
+  - https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
+  - https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness
+  - https://www.wsj.com/xml/rss/3_7014.xml
+
+TheEconomist:
+  - https://www.economist.com/finance-and-economics/rss.xml
+
+BBCNews:
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/technology/rss.xml
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/front_page/rss.xml
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/business/rss.xml
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/entertainment/rss.xml
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/health/rss.xml
+  - http://newsrss.bbc.co.uk/rss/newsonline_uk_edition/world/rss.xml
+
+Yahoo:
+  - https://news.yahoo.com/rss/
+  - https://finance.yahoo.com/news/rssindex
+  - https://www.yahoo.com/entertainment/rss/
+
+FederalReserve:
+  - https://www.federalreserve.gov/feeds/press_all.xml 
+  - https://www.federalreserve.gov/feeds/press_releases.xml
+  - https://www.federalreserve.gov/feeds/monetary_policy.xml
+  - https://www.federalreserve.gov/feeds/speeches.xml
+  - https://www.federalreserve.gov/feeds/testimony.xml
+
+SEC:
+  - https://www.sec.gov/rss/news/press.xml
+  - https://www.sec.gov/rss/news/alerts.xml
+  - https://www.sec.gov/rss/news/updates.xml
+  - https://www.sec.gov/rss/news/insidertrading.xml
+
+GoogleNews:
+  # - https://news.google.com/rss
+  - https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGx6TVdZU0JXVnVMVWRDR2dKRFFTZ0FQAQ/sections/CAQiTENCQVNNd29JTDIwdk1EbHpNV1lTQldWdUxVZENHZ0pEUVNJUENBUWFDd29KTDIwdk1HZG1jSE16S2dzU0NTOXRMekJuWm5Cek15Z0EqLggAKioICiIkQ0JBU0ZRb0lMMjB2TURsek1XWVNCV1Z1TFVkQ0dnSkRRU2dBUAFQAQ?hl=en-CA&gl=CA&ceid=CA%3Aen
+  - https://news.google.com/news/rss/headlines/section/topic/BUSINESS/Economy
+  - https://news.google.com/news/rss/headlines/section/topic/TECHNOLOGY
+  - https://news.google.com/news/rss/headlines/section/topic/SCIENCE
+  - https://news.google.com/news/rss/headlines/section/topic/HEALTH
+  - https://news.google.com/news/rss/headlines/section/topic/WORLD
+
+GoogleSourced:
+  - https://news.google.com/rss/search?q=when:24h+site:bloomberg.com&hl=en-US&gl=US&ceid=US:en
+  - https://news.google.com/rss/search?q=when:24h+site:reuters.com/business&hl=en-US&gl=US&ceid=US:en
+  - https://news.google.com/rss/search?q=when:24h+US%20Market/business&hl=en-US&gl=US&ceid=US:en
+  - https://news.google.com/rss/search?q=when:24h+Business%20Finance%20Market&hl=en-US&gl=US&ceid=US:en
+  - https://news.google.com/rss/search?q=when:24h+Economy&hl=en-US&gl=US&ceid=US:en
