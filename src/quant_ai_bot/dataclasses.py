@@ -31,8 +31,8 @@ class TechnicalSummaryConfig:
 class TechnicalSummary:
     close: float
     vwap: float
-    ema_9: float
-    ema_21: float
+    ema_fast: float
+    ema_slow: float
     atr: float
     atr_pct: float
     rvol: float

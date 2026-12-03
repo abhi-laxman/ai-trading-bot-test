@@ -1,0 +1,31 @@
+{
+    "timestamp_utc": "2026-12-03T16:38:01.380138+00:00",
+    "ticker": "QQQ",
+    "spread_bps": "1.93",
+    "tech_snapshot": "Last Close: $673.11 | VWAP: $669.06 (ABOVE) | 9-EMA: $673.01, 21-EMA: $672.87 (BULLISH (9>21)) | ATR(14): $0.44 (0.07%) | RVOL: 0.40x | Volatility Regime: NORMAL",
+    "ai_decision": {
+      "ticker": "QQQ",
+      "bias": "FLAT",
+      "approved": false,
+      "conviction": 0.2,
+      "risk_per_trade_pct": 0.25,
+      "stop_atr_mult": 0.5,
+      "take_profit_atr_mult": 1,
+      "sentiment_score": 0,
+      "catalyst_summary": "No fresh catalysts; neutral news flow. Price action driven purely by structural technicals in a low-volume (RVOL 0.67x), low-volatility (ATR 0.07%) regime.",
+      "bull_case": "Price holds +0.57% above VWAP ($669.01) with a bullish 9/21 EMA stack (9 > 21), suggesting institutional longs are in control. Low-volume melt-up structure favors trend continuation toward session highs (+1-2 ATR) with VWAP acting as hard invalidation (~$669.00).",
+      "bear_case": "Structure is a 'flat-EMA coil' not a trend: 9/21 EMAs converged ($0.12 spread) with price extended ~8 ATRs above VWAP—statistically extreme for a 'Normal' vol day. RVOL 0.67x confirms zero institutional sponsorship; thin liquidity guarantees high slippage on stops. Gamma trap risk near $672.50-$675.00 strikes favors violent reversion to VWAP ($669.01) on a break of EMA confluence.",
+      "rationale": "Debate is evenly split with no catalyst to break the tie. The Long thesis requires a 7.9 ATR stop (VWAP) for a 1-2 ATR target—an unacceptable intraday R:R. The Short thesis has asymmetric reward but requires catching a reversal in a liquidity vacuum with gamma risk. With neutral news, extreme VWAP deviation in ATR terms, flat EMAs, and pre-lunch low-volume chop (11:35 AM ET), intraday edge is absent. Stand aside until volume expands (RVOL > 1.2x) or a clear directional break with volume confirms.",
+      "issued_at": "2026-12-03T16:35:54.781153Z",
+      "ttl_minutes": 90,
+      "models_used": {
+        "sentiment": "none (no headlines)",
+        "bear": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "bull": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "risk_gate": "nvidia/nemotron-3-ultra-550b-a55b:free (json_schema)"
+      }
+    },
+    "risk_allowed": false,
+    "risk_reason": "AI decision is FLAT or unapproved",
+    "trade_intent": null
+  }

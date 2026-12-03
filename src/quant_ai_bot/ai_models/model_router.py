@@ -67,15 +67,28 @@ def build_chat_model(spec: ModelSpec, config_path: Path = DEFAULT_MODELS_CONFIG_
     if spec.reasoning_effort:
         extra_body["reasoning"] = {"effort": spec.reasoning_effort}
 
-    client = ChatOpenAI(
-        model=spec.model_id,
-        api_key=api_key,
-        base_url=base_url,
-        temperature=spec.temperature,
-        timeout=spec.timeout_seconds,
-        max_retries=spec.max_retries,
-        model_kwargs={"extra_body": extra_body} if extra_body else {},
-    )
+    kwargs: dict = {
+        "model": spec.model_id,
+        "api_key": api_key,
+        "base_url": base_url,
+        "temperature": spec.temperature,
+        "timeout": spec.timeout_seconds,
+        "max_retries": spec.max_retries,
+    }
+    if extra_body:
+        kwargs["extra_body"] = extra_body
+
+    client = ChatOpenAI(**kwargs)
+
+    # client = ChatOpenAI(
+    #     model=spec.model_id,
+    #     api_key=api_key,
+    #     base_url=base_url,
+    #     temperature=spec.temperature,
+    #     timeout=spec.timeout_seconds,
+    #     max_retries=spec.max_retries,
+    #     model_kwargs={"extra_body": extra_body} if extra_body else {},
+    # )
     _MODEL_CACHE[spec] = client
     return client
 

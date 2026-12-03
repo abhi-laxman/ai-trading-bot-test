@@ -111,6 +111,9 @@ def _get_or_refresh_decision(
 
     result = debate_committee.invoke(state_input)
     decision: AIResearchDecision = result["decision"]
+
+    # Note : potential to upgrade to save the cache in storage rather than memory,
+    # but for now we just keep it in memory for the runtime of the bot.
     cache[ticker] = CachedTickerDecision(decision=decision, headline_fingerprint=fingerprint)
 
     logger.info(
@@ -347,13 +350,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--runtime-config",
         type=Path,
-        default=Path("runtime.yaml"),
+        default=Path("configs/runtime.yaml"),
         help="Path to runtime YAML config (mode, key_env, tickers, bar_minutes, interval_seconds)",
     )
     parser.add_argument(
         "--strategy-config",
         type=Path,
-        default=Path("configs/strategies/hybrid_intraday.yaml"),
+        default=Path("configs/intraday_technicals.yaml"),
         help="Path to strategy/technicals YAML config",
     )
     parser.add_argument(
@@ -381,7 +384,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_bot_runtime_config(path: Path = Path("runtime.yaml")) -> BotRuntimeConfig:
+def load_bot_runtime_config(path: Path = Path("configs/runtime.yaml")) -> BotRuntimeConfig:
     if not path.exists():
         raise FileNotFoundError(f"Runtime YAML config not found: {path}")
 
@@ -429,26 +432,27 @@ def load_bot_runtime_config(path: Path = Path("runtime.yaml")) -> BotRuntimeConf
 
 def main() -> None:
     args = parse_args()
+    runtime_cfg = load_bot_runtime_config(args.runtime_config)
 
-    os.environ["APP_ENV"] = args.key_env
-    load_dotenv(f".env.{args.key_env}")
+    os.environ["APP_ENV"] = runtime_cfg.key_env
+    load_dotenv(f".env.{runtime_cfg.key_env}")
 
-    trade_broker = os.environ.get("BROKER")
+    trade_broker = os.environ.get("TRADE_BROKER")
     market_data_provider = os.environ.get("MARKET_DATA_PROVIDER")
     news_provider = os.environ.get("NEWS_PROVIDER")
 
-    if args.mode == "live" and not args.confirm_live:
+    if runtime_cfg.mode == "live" and not args.confirm_live:
         raise SystemExit("Refusing to start in LIVE mode without --confirm-live flag.")
 
-    dry_run = args.mode == "dry-run"
-    paper = args.mode != "live"
+    dry_run = runtime_cfg.mode == "dry-run"
+    paper = runtime_cfg.mode != "live"
 
     logger.info(
         "Starting quant_ai_bot | mode=%s | tickers=%s | bar=%dm | interval=%ds",
-        args.mode.upper(),
-        ",".join(t.upper() for t in args.tickers),
-        args.bar_minutes,
-        args.interval_seconds,
+        runtime_cfg.mode.upper(),
+        ",".join(t.upper() for t in runtime_cfg.tickers),
+        runtime_cfg.bar_minutes,
+        runtime_cfg.interval_seconds,
     )
 
     if market_data_provider and market_data_provider.lower() == "alpaca":
@@ -483,12 +487,12 @@ def main() -> None:
     telegram = TelegramController()
     telegram.start_polling()
     telegram.send_status(
-        f"Mode: {args.mode.upper()} | Tickers: {','.join(t.upper() for t in args.tickers)}"
+        f"Mode: {runtime_cfg.mode.upper()} | Tickers: {','.join(t.upper() for t in runtime_cfg.tickers)}"  # noqa: E501
     )
 
     if args.once:
         run_cycle(
-            tickers=args.tickers,
+            tickers=runtime_cfg.tickers,
             market_feed=market_feed,
             news_feed=news_feed,
             broker=broker,
@@ -496,7 +500,7 @@ def main() -> None:
             strategy_cfg_path=args.strategy_config,
             risk_cfg_path=args.risk_config,
             models_cfg_path=args.models_config,
-            bar_minutes=args.bar_minutes,
+            bar_minutes=runtime_cfg.bar_minutes,
             notification=telegram,
         )
         return
@@ -505,7 +509,7 @@ def main() -> None:
         while True:
             cycle_start = time.monotonic()
             run_cycle(
-                tickers=args.tickers,
+                tickers=runtime_cfg.tickers,
                 market_feed=market_feed,
                 news_feed=news_feed,
                 broker=broker,
@@ -513,11 +517,11 @@ def main() -> None:
                 strategy_cfg_path=args.strategy_config,
                 risk_cfg_path=args.risk_config,
                 models_cfg_path=args.models_config,
-                bar_minutes=args.bar_minutes,
+                bar_minutes=runtime_cfg.bar_minutes,
                 notification=telegram,
             )
             elapsed = time.monotonic() - cycle_start
-            sleep_for = max(1.0, args.interval_seconds - elapsed)
+            sleep_for = max(1.0, runtime_cfg.interval_seconds - elapsed)
             time.sleep(sleep_for)
     except KeyboardInterrupt:
         logger.info("Shutdown requested via Ctrl+C — exiting cleanly.")

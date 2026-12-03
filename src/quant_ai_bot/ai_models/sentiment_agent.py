@@ -23,6 +23,7 @@ def analyze_sentiment(
     breaking_catalyst: bool = False,
     override_models: list[str] | None = None,
     config_path: Path = DEFAULT_MODELS_CONFIG_PATH,
+    **kwargs,
 ) -> SentimentReport:
     """Run Tier 1 headline triage and catalyst extraction for intraday trading."""
     clean_ticker = ticker.strip().upper()
