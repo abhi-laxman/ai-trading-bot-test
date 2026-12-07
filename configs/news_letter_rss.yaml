@@ -63,8 +63,23 @@ SEC:
   - https://www.sec.gov/rss/news/updates.xml
   - https://www.sec.gov/rss/news/insidertrading.xml
 
-GoogleNews:
+SECEDGAR:
+  - https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&accno=&CIK=&type=8-K&company=&dateb=&owner=exclude&start=0&count=100&output=atom   # 8-K (excluded)
+  - https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&accno=&CIK=&type=4&company=&dateb=&owner=only&start=0&count=100&output=atom        # 4 (only)
+  - https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&accno=&CIK=&type=S-1&company=&dateb=&owner=exclude&start=0&count=100&output=atom   # S-1 (excluded)
+  
+GoogleAlerts:
   # - https://news.google.com/rss
+  - https://www.google.ca/alerts/feeds/07986791178116094617/1991913675872453582   # Google Alert - ("upgrades" OR "initiates coverage" OR "raises price target") ("NASDAQ:" OR "NYSE:") -motley
+  - https://www.google.ca/alerts/feeds/07986791178116094617/15481416262375319782  # Google Alert - ("public offering of common stock" OR "registered direct offering" OR "SEC subpoena") ("NASDAQ:" OR "NYSE:")
+  - https://www.google.ca/alerts/feeds/07986791178116094617/15481416262375317676  # Google Alert - ("awarded contract" OR "strategic partnership" OR "multi-year agreement") ("NASDAQ:" OR "NYSE:")
+  - https://www.google.ca/alerts/feeds/07986791178116094617/8416704633410669468   # Google Alert - ("FDA approval" OR "Phase 3" OR "clinical trial results" OR "breakthrough therapy") ("NASDAQ:" OR "NYSE:")
+  - https://www.google.ca/alerts/feeds/07986791178116094617/8416704633410669008
+  - https://www.google.ca/alerts/feeds/07986791178116094617/7452959866746769657
+  - https://www.google.ca/alerts/feeds/07986791178116094617/9547458043791901063
+  - https://www.google.ca/alerts/feeds/07986791178116094617/3581907039566168554
+
+GoogleNews:
   - https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGx6TVdZU0JXVnVMVWRDR2dKRFFTZ0FQAQ/sections/CAQiTENCQVNNd29JTDIwdk1EbHpNV1lTQldWdUxVZENHZ0pEUVNJUENBUWFDd29KTDIwdk1HZG1jSE16S2dzU0NTOXRMekJuWm5Cek15Z0EqLggAKioICiIkQ0JBU0ZRb0lMMjB2TURsek1XWVNCV1Z1TFVkQ0dnSkRRU2dBUAFQAQ?hl=en-CA&gl=CA&ceid=CA%3Aen
   - https://news.google.com/news/rss/headlines/section/topic/BUSINESS/Economy
   - https://news.google.com/news/rss/headlines/section/topic/TECHNOLOGY

@@ -1,6 +1,6 @@
 mode: dry-run
 key_env: test
 tickers:
-  - QQQ
+  - NVDA
 bar_minutes: 1
 interval_seconds: 15
