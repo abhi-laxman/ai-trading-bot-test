@@ -9,8 +9,10 @@ roles:
     temperature: 0.0
     reasoning_effort: null
     candidates:
-      - "openrouter/free"
+      - "nvidia/nemotron-3.5-super-vl:free"
       - "google/gemma-4-26b-a4b-it:free"
+      - "openrouter/free"
+
 
   debate:
     temperature: 0.2

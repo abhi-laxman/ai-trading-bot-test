@@ -236,6 +236,11 @@ def parse_published_date(entry: dict) -> str:
     return clean_text(entry.get("published") or entry.get("updated") or "")
 
 
+def get_collection_date() -> str:
+    """Return the current UTC timestamp in ISO-8601 format."""
+    return datetime.now(UTC).isoformat()
+
+
 def cleaned_link(link: str) -> str:
     """Return a cleaned version of the link (e.g., remove UTM parameters)."""
     parsed = urlparse(link)
@@ -320,6 +325,7 @@ def collect_news(
                     "description": description,
                     "author": author,
                     "published_at": published,
+                    "collected_at": get_collection_date(),
                     "source_url": link,
                     "url": cleaned_link(link),
                     "full_story": story_text,
@@ -337,6 +343,7 @@ def save_to_csv(rows: list[dict], output_path: str) -> None:
         "description",
         "author",
         "published_at",
+        "collected_at",
         "source_url",
         "url",
         "full_story",

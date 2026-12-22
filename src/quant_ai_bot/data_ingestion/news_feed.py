@@ -8,6 +8,7 @@ from quant_ai_bot.config import _load_yaml_cached
 from quant_ai_bot.dataclasses import NewsItem, NewsItemConfig
 from quant_ai_bot.paths import DEFAULT_NEWS_CONFIG_YAML
 
+# from quant_ai_bot.data_ingestion import
 # from dotenv import load_dotenv
 # load_dotenv()
 
@@ -115,6 +116,19 @@ class AlpacaNewsFeed:
                     )
                 )
         return items
+
+
+class PersonalNewsFeed:
+    """Fetches News from personal sources (e.g., RSS feeds, custom APIs) and summarises them."""
+
+    def __init__(
+        self,
+        *,
+        api_key: str | None = None,
+        secret_key: str | None = None,
+    ) -> None:
+        # Placeholder for future personal news feed implementation
+        pass
 
 
 def prepare_headlines(
